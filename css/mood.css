@@ -1,0 +1,225 @@
+/* mood.html — Mood tracker page */
+.mood-layout {
+    display: grid;
+    align-items: stretch;
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, .75fr);
+    gap: 17px;
+}
+
+.mood-checkin-card,
+.mood-insight-card,
+.mood-history-card,
+.mood-journal-card {
+    padding: 23px;
+}
+
+.mood-checkin-card > .section-title {
+    margin: 8px 0;
+}
+
+.mood-options {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0 23px;
+}
+
+.mood-option {
+    display: grid;
+    min-height: 93px;
+    align-content: center;
+    justify-items: center;
+    gap: 5px;
+    color: var(--muted);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 9px;
+    font-weight: 700;
+    transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+
+.mood-option:hover {
+    transform: translateY(-2px);
+}
+
+.mood-option:has(input:checked) {
+    color: var(--burgundy);
+    background: color-mix(in srgb, var(--blush) 17%, var(--surface));
+    border-color: var(--rose);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--rose) 14%, transparent);
+}
+
+.mood-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.mood-option:focus-within {
+    outline: 3px solid rgba(217, 137, 155, .48);
+    outline-offset: 2px;
+}
+
+.mood-emoji {
+    font-size: 25px;
+}
+
+.mood-insight-card {
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(150deg, var(--surface), var(--cream-soft));
+}
+
+.mood-big-emoji {
+    margin: 15px 0 8px;
+    font-size: 44px;
+}
+
+.mood-insight-card h2 {
+    color: var(--burgundy-deep);
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.mood-insight-card > p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.mood-stat-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.mood-stat-line:first-of-type {
+    margin-top: auto;
+}
+
+.mood-stat-line strong {
+    color: var(--burgundy);
+    text-align: right;
+}
+
+.mood-history-card,
+.mood-journal-card {
+    margin-top: 17px;
+}
+
+.mood-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.mood-calendar-heading,
+.mood-calendar-day {
+    display: grid;
+    min-height: 43px;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 10px;
+}
+
+.mood-calendar-heading {
+    min-height: 28px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.mood-calendar-day {
+    position: relative;
+    color: var(--muted);
+    background: var(--surface-soft);
+    border: 1px solid transparent;
+}
+
+.mood-calendar-day.has-mood {
+    background: color-mix(in srgb, var(--blush) 15%, var(--surface));
+    border-color: var(--border);
+}
+
+.mood-calendar-day.is-today {
+    border-color: var(--rose);
+}
+
+.mood-calendar-day.is-empty {
+    background: transparent;
+}
+
+.journal-history {
+    display: grid;
+    gap: 9px;
+}
+
+.journal-entry {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    align-items: start;
+    gap: 10px;
+    padding: 12px;
+    background: var(--surface-soft);
+    border-radius: 12px;
+}
+
+.journal-entry-emoji {
+    font-size: 20px;
+}
+
+.journal-entry p {
+    margin: 0;
+    color: var(--text);
+    font-size: 10px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.journal-entry time {
+    color: var(--muted);
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+@media (max-width: 767.98px) {
+    .mood-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .mood-options {
+        gap: 5px;
+    }
+
+    .mood-option {
+        min-height: 75px;
+        font-size: 8px;
+    }
+
+    .mood-emoji {
+        font-size: 21px;
+    }
+
+    .mood-calendar {
+        gap: 4px;
+    }
+
+    .journal-entry {
+        grid-template-columns: 28px 1fr;
+    }
+
+    .journal-entry time {
+        grid-column: 2;
+    }
+}

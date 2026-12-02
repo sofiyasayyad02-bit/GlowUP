@@ -1,0 +1,252 @@
+/* planner.html — Daily planner page */
+.planner-heading-date,
+.habit-date-pill,
+.goal-date-pill,
+.mood-date-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 15px;
+    color: var(--burgundy);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.planner-layout {
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+    gap: 22px;
+}
+
+.planner-form-card,
+.planner-progress-card {
+    padding: 23px;
+}
+
+.planner-kind-note,
+.goal-kind-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 21px;
+    padding: 12px;
+    color: var(--muted);
+    background: var(--cream-soft);
+    border-radius: 12px;
+    font-size: 9px;
+    line-height: 1.55;
+}
+
+.planner-kind-note i,
+.goal-kind-note i {
+    color: var(--rose);
+}
+
+.optional-label {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 500;
+}
+
+.planner-progress-card {
+    margin-bottom: 22px;
+}
+
+.planner-progress-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.planner-progress-top > strong {
+    color: var(--burgundy);
+    font-family: var(--font-display);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.planner-progress-card .progress {
+    height: 11px;
+}
+
+.planner-progress-card .section-note {
+    margin: 10px 0 0;
+}
+
+.planner-list-header,
+.goal-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 0 0 13px;
+}
+
+.task-filter-bar,
+.goal-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+}
+
+.task-filter,
+.goal-filter {
+    padding: 8px 12px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    transition: color .2s ease, background .2s ease;
+}
+
+.task-filter.active,
+.goal-filter.active {
+    color: #fff;
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+}
+
+.planner-task-list {
+    display: grid;
+    gap: 11px;
+}
+
+.task-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    animation: toast-in .25s ease both;
+}
+
+.task-toggle {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    place-items: center;
+    color: transparent;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: color .2s ease, background .2s ease;
+}
+
+.task-toggle.is-complete {
+    color: #fff;
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+}
+
+.task-card-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.task-card-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.task-card-title {
+    margin: 0;
+    color: var(--burgundy-deep);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.task-card.is-complete .task-card-title {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.task-description {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.task-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.task-card-meta i {
+    margin-right: 3px;
+}
+
+.priority-badge {
+    padding: 4px 7px;
+    color: var(--burgundy);
+    background: var(--cream-soft);
+    border-radius: 7px;
+    font-size: 8px;
+    font-weight: 800;
+    text-transform: capitalize;
+}
+
+.priority-badge.high {
+    color: #a43e58;
+    background: rgba(217, 137, 155, .2);
+}
+
+.task-card-actions {
+    display: flex;
+    gap: 3px;
+}
+
+.task-action {
+    display: grid;
+    width: 31px;
+    height: 31px;
+    place-items: center;
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+    border-radius: 9px;
+}
+
+.task-action:hover {
+    color: var(--burgundy);
+    background: var(--cream-soft);
+}
+
+@media (max-width: 767.98px) {
+    .planner-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .task-card {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .task-card-actions {
+        flex-direction: column;
+    }
+
+    .planner-heading-date {
+        white-space: normal;
+    }
+}

@@ -1,0 +1,110 @@
+/* analytics.html — Analytics page */
+.analytics-range-control {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.analytics-range {
+    padding: 8px 12px;
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.analytics-range.active {
+    color: #fff;
+    background: var(--burgundy);
+}
+
+.analytics-summary-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.analytics-summary {
+    min-height: 105px;
+    gap: 13px;
+    padding: 15px;
+}
+
+.analytics-summary strong {
+    font-size: 23px;
+}
+
+.analytics-summary small {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.analytics-charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.analytics-chart-card {
+    min-width: 0;
+    padding: 22px;
+}
+
+.analytics-chart-wrap {
+    position: relative;
+    height: 280px;
+}
+
+.analytics-reflection {
+    margin-top: 17px;
+    padding: 23px;
+    background: linear-gradient(120deg, var(--surface), var(--cream-soft));
+}
+
+.analytics-reflection > p {
+    max-width: 850px;
+    margin: 11px 0;
+    color: var(--burgundy-deep);
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.65;
+}
+
+.analytics-reflection > span {
+    color: var(--rose);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+@media (max-width: 991.98px) {
+    .analytics-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .analytics-charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-chart-wrap {
+        height: 245px;
+    }
+}
+
+@media (max-width: 480px) {
+    .analytics-summary {
+        gap: 9px;
+        padding: 11px;
+    }
+
+    .analytics-summary .icon-tile {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+}

@@ -1,0 +1,204 @@
+/* habits.html — Habit tracker page */
+.habit-overview-grid,
+.goal-summary-grid,
+.analytics-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.habit-layout {
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, .75fr);
+    gap: 17px;
+}
+
+.habit-list-card,
+.habit-form-card,
+.habit-week-card {
+    padding: 23px;
+}
+
+.habit-list {
+    display: grid;
+    gap: 10px;
+}
+
+.habit-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: transform .2s ease, border-color .2s ease;
+}
+
+.habit-item:hover {
+    border-color: color-mix(in srgb, var(--rose) 45%, var(--border));
+    transform: translateY(-2px);
+}
+
+.habit-item-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    color: var(--burgundy);
+    background: color-mix(in srgb, var(--blush) 20%, var(--surface));
+    border-radius: 13px;
+    font-size: 18px;
+}
+
+.habit-item-main {
+    min-width: 0;
+    flex: 1;
+}
+
+.habit-item-main strong {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font-size: 11px;
+}
+
+.habit-item-main small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.habit-streak {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--rose);
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.habit-check-button {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.habit-check-button.is-done {
+    color: #fff;
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+}
+
+.habit-remove {
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+    font-size: 12px;
+}
+
+.habit-affirmation {
+    display: flex;
+    gap: 9px;
+    margin-top: 21px;
+    padding: 13px;
+    color: var(--burgundy);
+    background: var(--cream-soft);
+    border-radius: 12px;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.habit-affirmation i {
+    color: var(--rose);
+}
+
+.habit-week-card {
+    margin-top: 17px;
+}
+
+.habit-week-chart {
+    display: grid;
+    align-items: end;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 13px;
+    min-height: 140px;
+    padding: 15px 5px 0;
+}
+
+.habit-day-column {
+    display: flex;
+    height: 130px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+}
+
+.habit-day-bar-track {
+    display: flex;
+    width: 100%;
+    max-width: 35px;
+    height: 95px;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--cream-soft);
+    border-radius: 10px;
+}
+
+.habit-day-bar {
+    width: 100%;
+    min-height: 4px;
+    background: linear-gradient(0deg, var(--burgundy), var(--blush));
+    border-radius: 10px;
+    transition: height .5s ease;
+}
+
+.habit-day-column small {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+@media (max-width: 991.98px) {
+    .habit-overview-grid,
+    .goal-summary-grid,
+    .analytics-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .habit-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .habit-overview-grid {
+        gap: 8px;
+    }
+
+    .habit-overview {
+        gap: 9px;
+        min-height: 90px;
+        padding: 11px;
+    }
+
+    .habit-overview .icon-tile {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+
+    .habit-week-chart {
+        gap: 6px;
+    }
+}

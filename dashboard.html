@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f5e6d8">
+    <title>Dashboard — GlowUp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-page="dashboard">
+    <nav class="navbar navbar-expand-xl site-navbar"><div class="navbar-shell d-flex align-items-center">
+        <a class="navbar-brand site-brand" href="index.html"><span class="brand-symbol"><i class="bi bi-stars"></i></span><span class="brand-word">glowup<small>life planner</small></span></a>
+        <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="mainNavigation"><ul class="navbar-nav site-nav-links ms-xl-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="dashboard.html">Dashboard</a></li><li class="nav-item"><a class="nav-link" href="planner.html">Planner</a></li><li class="nav-item"><a class="nav-link" href="habits.html">Habits</a></li><li class="nav-item"><a class="nav-link" href="goals.html">Goals</a></li><li class="nav-item"><a class="nav-link" href="mood.html">Mood</a></li><li class="nav-item"><a class="nav-link" href="focus.html">Focus</a></li><li class="nav-item"><a class="nav-link" href="analytics.html">Analytics</a></li><li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+        </ul><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night mode"><i class="bi bi-moon-stars-fill theme-toggle-icon"></i><span class="theme-toggle-label">Night mode</span></button></div>
+    </div></nav>
+    <main class="page-wrap">
+        <header class="page-heading"><div><span class="eyebrow"><i class="bi bi-sun"></i> YOUR SPACE, YOUR PACE</span><h1 class="page-title">You’ve got this, <span data-user-name>friend</span>.</h1><p class="page-subtitle" id="dashboardDateGreeting">A fresh day is another chance to show up for yourself.</p></div><a class="btn-glowup" href="planner.html"><i class="bi bi-plus-lg"></i> Plan your day</a></header>
+        <section class="summary-grid" aria-label="Your overview">
+            <article class="summary-card surface-card"><span class="icon-tile"><i class="bi bi-list-check"></i></span><div><span class="summary-label">Total tasks</span><strong id="dashTaskTotal">0</strong><small>on your list</small></div></article>
+            <article class="summary-card surface-card"><span class="icon-tile"><i class="bi bi-check2-circle"></i></span><div><span class="summary-label">Completed</span><strong id="dashTaskComplete">0</strong><small>tasks done today</small></div></article>
+            <article class="summary-card surface-card"><span class="icon-tile"><i class="bi bi-arrow-repeat"></i></span><div><span class="summary-label">Active habits</span><strong id="dashHabitTotal">0</strong><small>little promises to you</small></div></article>
+            <article class="summary-card surface-card"><span class="icon-tile"><i class="bi bi-bullseye"></i></span><div><span class="summary-label">Your goals</span><strong id="dashGoalTotal">0</strong><small>dreams in progress</small></div></article>
+        </section>
+        <div class="dashboard-grid">
+            <section class="surface-card dashboard-panel schedule-panel">
+                <div class="panel-heading"><div><span class="eyebrow">A GENTLE PLAN</span><h2 class="section-title">Today’s schedule</h2></div><a class="text-link" href="planner.html">View planner <i class="bi bi-arrow-right"></i></a></div>
+                <p class="section-note" id="dashScheduleDate"></p><div id="dashScheduleList" class="schedule-list"></div>
+            </section>
+            <section class="surface-card dashboard-panel progress-panel">
+                <div class="panel-heading"><div><span class="eyebrow">CELEBRATE THE LITTLE THINGS</span><h2 class="section-title">Daily progress</h2></div><span class="soft-badge"><i class="bi bi-stars"></i> Today</span></div>
+                <div class="progress-feature"><div class="progress-circle" id="dailyProgressCircle" role="img" aria-label="0 percent of today's tasks completed"><span id="dailyProgressValue">0%</span></div><div><strong id="dailyProgressCaption">A fresh start</strong><p id="dailyProgressMessage">Every step counts, however small.</p></div></div>
+                <div class="progress-metric"><div><span>Tasks completed</span><strong id="dailyTaskRatio">0 / 0</strong></div><div class="progress"><div class="progress-bar" id="dailyProgressBar" role="progressbar" style="width:0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div></div></div>
+                <div class="progress-quote"><i class="bi bi-quote"></i> Progress, not perfection.</div>
+            </section>
+            <section class="surface-card dashboard-panel productivity-panel">
+                <div class="panel-heading"><div><span class="eyebrow">YOUR WEEK, AT A GLANCE</span><h2 class="section-title">Weekly productivity</h2></div><span class="section-note">Tasks completed</span></div>
+                <div class="chart-wrap"><canvas id="weeklyProductivityChart" aria-label="Weekly task completion chart"></canvas></div>
+            </section>
+            <section class="coach-card">
+                <div class="coach-decoration"><i class="bi bi-stars"></i></div><span class="eyebrow">A THOUGHTFUL NEXT STEP</span><h2>Your AI Life Coach</h2>
+                <p>Want a personalized suggestion for your day? Connect a secure coach service to get thoughtful guidance based on what you choose to share.</p>
+                <form id="coachForm" class="coach-form"><label class="visually-hidden" for="coachQuestion">What would you like help with?</label><input id="coachQuestion" class="form-control" maxlength="400" placeholder="What would you like help with?" autocomplete="off"><button type="submit" class="btn-glowup"><i class="bi bi-chat-heart"></i> Ask coach</button></form>
+                <p class="coach-privacy-note">When available, your question and today’s task, habit, and goal summaries are sent to the secure backend you configure. No API key is stored in this page.</p>
+                <p class="coach-status" id="coachStatus" role="status">No coach service is connected yet. No information has been sent.</p>
+            </section>
+            <section class="surface-card dashboard-panel activity-panel">
+                <div class="panel-heading"><div><span class="eyebrow">YOUR LITTLE WINS</span><h2 class="section-title">Recent activity</h2></div><a class="text-link" href="analytics.html">See progress <i class="bi bi-arrow-right"></i></a></div><div id="recentActivities" class="activity-list"></div>
+            </section>
+        </div>
+    </main>
+    <footer class="site-footer"><div class="navbar-shell site-footer-inner"><span>© <span data-current-year>2026</span> GlowUp. Made for your becoming.</span><span>Grow at your own pace <i class="bi bi-heart-fill"></i></span></div></footer>
+    <div class="app-toast-region" id="appToastRegion" aria-live="polite"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script><script src="js/script.js"></script>
+</body></html>

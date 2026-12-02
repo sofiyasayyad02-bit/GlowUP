@@ -1,0 +1,152 @@
+/* goals.html — Goals page */
+.goal-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.goal-summary {
+    min-height: 96px;
+}
+
+.goal-summary strong {
+    font-size: 24px;
+}
+
+.goal-layout {
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+    gap: 22px;
+}
+
+.goal-form-card {
+    padding: 23px;
+}
+
+.goal-range-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.goal-range-row .form-range {
+    flex: 1;
+    accent-color: var(--burgundy);
+}
+
+.goal-range-row output {
+    min-width: 38px;
+    color: var(--burgundy);
+    font-size: 11px;
+    font-weight: 800;
+    text-align: right;
+}
+
+.goal-kind-note {
+    margin-top: 18px;
+}
+
+.goal-list {
+    display: grid;
+    gap: 12px;
+}
+
+.goal-card {
+    padding: 18px;
+}
+
+.goal-card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.goal-card-icon {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    place-items: center;
+    color: var(--burgundy);
+    background: var(--cream-soft);
+    border-radius: 13px;
+}
+
+.goal-card-main {
+    min-width: 0;
+    flex: 1;
+}
+
+.goal-card-main h3 {
+    margin: 0 0 4px;
+    color: var(--burgundy-deep);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.goal-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.goal-card-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.goal-card-actions button {
+    display: grid;
+    width: 29px;
+    height: 29px;
+    place-items: center;
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+}
+
+.goal-card-actions button:hover {
+    color: var(--burgundy);
+    background: var(--cream-soft);
+}
+
+.goal-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0 7px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.goal-progress-heading strong {
+    color: var(--burgundy);
+}
+
+.goal-card .progress {
+    height: 8px;
+}
+
+.goal-card-complete {
+    opacity: .75;
+}
+
+.goal-card-complete .goal-card-main h3 {
+    text-decoration: line-through;
+}
+
+@media (max-width: 767.98px) {
+    .goal-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .goal-list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
